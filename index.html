@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280" />
+  <title>Genghis Khan (@TemujinKhan) / X</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-primary: #000000;
+      --bg-sticky: rgba(0, 0, 0, 0.72);
+      --bg-secondary: #16181c;
+      --bg-hover: rgba(231, 233, 234, 0.08);
+      --bg-card-hover: rgba(255, 255, 255, 0.02);
+      --text-primary: #e7e9ea;
+      --text-secondary: #71767b;
+      --border-color: #2f3336;
+      --btn-outline: #536471;
+      --accent-blue: #1d9bf0;
+      --accent-blue-hover: #1a8cd8;
+      --accent-gold: #ffd400;
+      --accent-pink: #f91880;
+      --accent-green: #00ba7c;
+      --accent-red: #f4212e;
+      --pill-bg: #eff3f4;
+      --pill-text: #0f1419;
+    }
+
+    [data-theme="dim"] {
+      --bg-primary: #15202b;
+      --bg-sticky: rgba(21, 32, 43, 0.78);
+      --bg-secondary: #1e2732;
+      --bg-hover: rgba(247, 249, 249, 0.08);
+      --bg-card-hover: rgba(255, 255, 255, 0.025);
+      --text-primary: #f7f9f9;
+      --text-secondary: #8b98a5;
+      --border-color: #38444d;
+      --btn-outline: #5c6e7e;
+      --pill-bg: #eff3f4;
+      --pill-text: #0f1419;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #ffffff;
+      --bg-sticky: rgba(255, 255, 255, 0.82);
+      --bg-secondary: #f7f9f9;
+      --bg-hover: rgba(15, 20, 25, 0.07);
+      --bg-card-hover: rgba(0, 0, 0, 0.018);
+      --text-primary: #0f1419;
+      --text-secondary: #536471;
+      --border-color: #eff3f4;
+      --btn-outline: #cfd9de;
+      --pill-bg: #0f1419;
+      --pill-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-width: 1240px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+    }
+
+    .desktop-container {
+      display: flex;
+      width: 1265px;
+      min-height: 100vh;
+    }
+
+    /* Left Navigation Rail */
+    .left-sidebar {
+      width: 275px;
+      padding: 0 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 4px;
+    }
+
+    .logo-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .logo-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px;
+      border-radius: 9999px;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-primary);
+      width: fit-content;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .nav-item.active {
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .post-cta-btn {
+      margin-top: 14px;
+      width: 233px;
+      height: 52px;
+      border-radius: 9999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 17px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+
+    .post-cta-btn:hover {
+      opacity: 0.9;
+    }
+
+    .mini-profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 9999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .mini-profile:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .mini-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .mini-name {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .mini-handle {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Center Column */
+    .center-column {
+      width: 600px;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      flex-shrink: 0;
+      background-color: var(--bg-primary);
+    }
+
+    .sticky-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 53px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background: var(--bg-sticky);
+      backdrop-filter: blur(12px);
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .top-bar-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.2;
+    }
+
+    .top-bar-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Banner & Avatar Header */
+    .banner-wrap {
+      width: 100%;
+      height: 200px;
+      background-color: #1e2229;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .profile-info-section {
+      padding: 12px 16px 0;
+    }
+
+    .avatar-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -82px;
+      margin-bottom: 12px;
+    }
+
+    .main-avatar-wrap {
+      width: 141px;
+      height: 141px;
+      border-radius: 9999px;
+      border: 4px solid var(--bg-primary);
+      background-color: var(--bg-primary);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .main-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 84px;
+    }
+
+    .outline-pill-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--btn-outline);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    .outline-pill-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .following-pill-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 15px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+
+    .following-pill-btn:hover {
+      opacity: 0.9;
+    }
+
+    .display-name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .handle-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .bio-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-item svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .stat-link {
+      color: var(--text-secondary);
+    }
+
+    .stat-link strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Tabs Bar */
+    .tabs-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      height: 52px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .tab-btn.active {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      height: 4px;
+      width: 56px;
+      border-radius: 9999px;
+      background-color: var(--accent-blue);
+    }
+
+    /* Clean Composer */
+    .composer-box {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .composer-input-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .composer-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 19px;
+      padding: 8px 0;
+      resize: none;
+      min-height: 44px;
+      font-family: inherit;
+    }
+
+    .composer-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .composer-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-blue);
+    }
+
+    .icon-action-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-blue);
+    }
+
+    .icon-action-btn:hover {
+      background-color: rgba(29, 155, 240, 0.1);
+    }
+
+    .icon-action-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .inline-post-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .inline-post-btn:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    /* Timeline Post Cards */
+    .post-card {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.12s ease;
+    }
+
+    .post-card:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .post-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .post-author-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      flex-wrap: wrap;
+    }
+
+    .post-author-name {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .post-author-name:hover {
+      text-decoration: underline;
+    }
+
+    .post-handle, .post-time {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .more-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-weight: 700;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .more-btn:hover {
+      background-color: rgba(29, 155, 240, 0.1);
+      color: var(--accent-blue);
+    }
+
+    .post-dropdown {
+      position: absolute;
+      top: 34px;
+      right: 0;
+      min-width: 164px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 30;
+      display: none;
+      overflow: hidden;
+    }
+
+    .post-dropdown.open {
+      display: block;
+    }
+
+    .delete-option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-red);
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .delete-option-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .delete-option-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .post-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      white-space: pre-line;
+      margin-top: 2px;
+      margin-bottom: 10px;
+      line-height: 1.38;
+    }
+
+    .post-media-box {
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+    }
+
+    .post-media-img {
+      width: 100%;
+      max-height: 510px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-media-img.contain-img {
+      object-fit: contain;
+      max-height: 440px;
+      background-color: #ffffff;
+    }
+
+    .post-media-img.contain-dark {
+      object-fit: contain;
+      max-height: 460px;
+      background-color: #0b0d10;
+    }
+
+    .post-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 470px;
+      margin-top: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .metric-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: color 0.15s ease;
+    }
+
+    .metric-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .metric-btn.reply:hover { color: var(--accent-blue); }
+    .metric-btn.repost:hover, .metric-btn.reposted { color: var(--accent-green); }
+    .metric-btn.like:hover, .metric-btn.liked { color: var(--accent-pink); }
+    .metric-btn.views:hover { color: var(--accent-blue); }
+
+    .metric-right-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Right Sidebar */
+    .right-sidebar {
+      width: 390px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .search-sticky {
+      position: sticky;
+      top: 0;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      background-color: var(--bg-primary);
+      z-index: 10;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background-color: var(--bg-secondary);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+    }
+
+    .search-box:focus-within {
+      background-color: var(--bg-primary);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .search-box svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .sidebar-card {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      background-color: var(--bg-primary);
+    }
+
+    .sidebar-card-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-card-copy {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .subscribe-btn {
+      height: 36px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .subscribe-btn:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .follow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .follow-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .follow-avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .follow-btn {
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .follow-btn.following {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--btn-outline);
+    }
+
+    .trend-row {
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .trend-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .trend-topic {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .footer-links {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding: 0 4px 24px;
+    }
+
+    .footer-links a, .footer-links span {
+      color: var(--text-secondary);
+      margin-right: 10px;
+    }
+
+    .verified-gold {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .verified-blue {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* Toast for Undo Delete */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 24px;
+      z-index: 80;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    .toast-undo-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .toast-undo-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Hidden Builder Studio Drawer */
+    .studio-launcher {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      background: rgba(22, 24, 28, 0.92);
+      border: 1px solid var(--border-color);
+      color: #e7e9ea;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.45;
+      transition: opacity 0.15s ease;
+    }
+
+    .studio-launcher:hover {
+      opacity: 1;
+    }
+
+    .studio-drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 320px;
+      background: #16181c;
+      border: 1px solid #2f3336;
+      border-radius: 16px;
+      padding: 16px;
+      color: #e7e9ea;
+      z-index: 70;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      display: none;
+    }
+
+    .studio-drawer.open {
+      display: block;
+    }
+
+    .studio-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .studio-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .studio-chip {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #202327;
+      border: 1px solid #2f3336;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e7e9ea;
+    }
+
+    .studio-chip.active {
+      border-color: #1d9bf0;
+      background: rgba(29, 155, 240, 0.15);
+    }
+
+    .studio-action-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="desktop-container">
+      <!-- Left Navigation Sidebar -->
+      <aside class="left-sidebar">
+        <div class="nav-list">
+          <button class="logo-btn" title="X" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            <svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:currentColor;">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </button>
+
+          <button class="nav-item" onclick="switchTab('Posts')">
+            <svg viewBox="0 0 24 24"><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696zM12 15c-1.381 0-2.5-1.119-2.5-2.5S10.619 10 12 10s2.5 1.119 2.5 2.5S13.381 15 12 15z"/></svg>
+            <span>Home</span>
+          </button>
+
+          <button class="nav-item" onclick="document.getElementById('searchInput').focus()">
+            <svg viewBox="0 0 24 24"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/></svg>
+            <span>Explore</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2s-7.484 3.017-7.997 7.042L2.866 18 7 20.468V21c0 1.105.895 2 2 2h6c1.105 0 2-.895 2-2v-.532L21.128 18l-1.135-8.958zM12 4c2.992 0 5.524 2.212 5.941 5.174L18.85 16.3l-1.607.964-.243.146V21H7v-3.59l-.243-.146-1.607-.964.909-7.126C6.476 6.212 9.008 4 12 4z"/></svg>
+            <span>Notifications</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M1.998 5.5c0-1.381 1.119-2.5 2.5-2.5h15c1.381 0 2.5 1.119 2.5 2.5v13c0 1.381-1.119 2.5-2.5 2.5h-15c-1.381 0-2.5-1.119-2.5-2.5v-13zm2.5-.5c-.276 0-.5.224-.5.5v.215l8 5.333 8-5.333V5.5c0-.276-.224-.5-.5-.5h-15zm15.5 3.617l-7.5 5-7.5-5V18.5c0 .276.224.5.5.5h14c.276 0 .5-.224.5-.5V8.617z"/></svg>
+            <span>Messages</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/></svg>
+            <span>Grok</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4.5C4 3.119 5.119 2 6.5 2h11C18.881 2 20 3.119 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.224-.5.5v14.56l6-4.28 6 4.28V4.5c0-.276-.224-.5-.5-.5h-11z"/></svg>
+            <span>Bookmarks</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 11c2.209 0 4-1.791 4-4s-1.791-4-4-4-4 1.791-4 4 1.791 4 4 4zm10 0c1.933 0 3.5-1.567 3.5-3.5S18.933 4 17 4s-3.5 1.567-3.5 3.5S15.067 11 17 11zM7 13c-2.67 0-8 1.337-8 4v3h16v-3c0-2.663-5.33-4-8-4zm10 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-3c0-2.663-5.33-4-7-4z"/></svg>
+            <span>Communities</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>Premium</span>
+          </button>
+
+          <button class="nav-item active" onclick="switchTab('Posts')">
+            <svg viewBox="0 0 24 24"><path d="M12 3.25c-2.485 0-4.5 2.015-4.5 4.5 0 2.138 1.491 3.928 3.49 4.384C7.664 12.66 5.25 15.424 5.25 18.75v1.5h13.5v-1.5c0-3.326-2.414-6.09-5.74-6.616 1.999-.456 3.49-2.246 3.49-4.384 0-2.485-2.015-4.5-4.5-4.5z"/></svg>
+            <span>Profile</span>
+          </button>
+
+          <button class="nav-item">
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <span>More</span>
+          </button>
+
+          <button class="post-cta-btn" onclick="document.getElementById('composerTextarea').focus()">Post</button>
+        </div>
+
+        <div class="mini-profile">
+          <div class="mini-profile-left">
+            <img class="mini-avatar" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan" />
+            <div>
+              <div class="mini-name">
+                <span class="sync-name">Genghis Khan</span>
+                <span class="sync-badge"></span>
+              </div>
+              <div class="mini-handle">@TemujinKhan</div>
+            </div>
+          </div>
+          <span style="color:var(--text-secondary);font-weight:700;">···</span>
+        </div>
+      </aside>
+
+      <!-- Center Feed Column -->
+      <main class="center-column">
+        <div class="sticky-top-bar">
+          <button class="back-btn" title="Back" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:currentColor;"><path d="M7.414 13l5.043 5.04-1.414 1.42L3.586 12l7.457-7.46 1.414 1.42L7.414 11H21v2H7.414z"/></svg>
+          </button>
+          <div>
+            <div class="top-bar-title">
+              <span class="sync-name">Genghis Khan</span>
+              <span class="sync-badge"></span>
+            </div>
+            <div class="top-bar-subtitle" id="postCountLabel">15 posts</div>
+          </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner-wrap">
+          <img class="banner-img" data-asset="images (2).jpeg" src="images (2).jpeg" alt="Genghis Khan banner" />
+        </div>
+
+        <!-- Profile Header -->
+        <div class="profile-info-section">
+          <div class="avatar-action-row">
+            <div class="main-avatar-wrap">
+              <img class="main-avatar-img" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan avatar" />
+            </div>
+            <div class="profile-action-btns">
+              <button class="outline-pill-btn" onclick="toggleStudio()">Edit profile</button>
+              <button id="headerFollowBtn" class="following-pill-btn" onclick="toggleHeaderFollow()">Following</button>
+            </div>
+          </div>
+
+          <div class="display-name-row">
+            <span class="sync-name">Genghis Khan</span>
+            <span class="sync-badge"></span>
+          </div>
+          <div class="handle-text">@TemujinKhan</div>
+
+          <div class="bio-text" id="profileBio">Wazzup Mongols! Born Temüjin. United the nomadic tribes of the steppe into one Great Mongol Nation. 🐎🐴🐎</div>
+
+          <div class="meta-row">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><path d="M12 7c-1.93 0-3.5 1.57-3.5 3.5S10.07 14 12 14s3.5-1.57 3.5-3.5S13.93 7 12 7zm0 5c-.827 0-1.5-.673-1.5-1.5S11.173 9 12 9s1.5.673 1.5 1.5S12.827 12 12 12zm0-10c-4.687 0-8.5 3.813-8.5 8.5 0 5.967 7.621 11.116 7.945 11.332l.555.37.555-.37c.324-.216 7.945-5.365 7.945-11.332C20.5 5.813 16.687 2 12 2zm0 17.77c-1.665-1.241-6.5-5.196-6.5-9.27C5.5 6.916 8.416 4 12 4s6.5 2.916 6.5 6.5c0 4.073-4.835 8.028-6.5 9.27z"/></svg>
+              <span>The Great Orda (Orkhon &amp; Kerulen Rivers, Mongol Highlands) 🌏</span>
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><path d="M18.36 5.64c-1.95-1.96-5.11-1.96-7.07 0L9.88 7.05 8.46 5.64l1.42-1.42c2.73-2.73 7.16-2.73 9.9 0 2.73 2.74 2.73 7.17 0 9.9l-1.42 1.42-1.41-1.42 1.41-1.41c1.96-1.96 1.96-5.12 0-7.07zm-2.12 3.53l-7.07 7.07-1.41-1.41 7.07-7.07 1.41 1.41zm-12.02 7.07l1.41-1.42 1.42 1.42-1.42 1.41c-1.95 1.96-1.95 5.12 0 7.07 1.95 1.96 5.11 1.96 7.07 0l1.41-1.41 1.42 1.41-1.42 1.42c-2.73 2.73-7.16 2.73-9.9 0-2.73-2.74-2.73-7.17 0-9.9z"/></svg>
+              <a href="#steppe" onclick="return false;">steppe.gov/orpp/registry</a>
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><path d="M7 4V2h2v2h6V2h2v2h1.5C19.89 4 21 5.11 21 6.5v12c0 1.39-1.11 2.5-2.5 2.5h-13C4.11 21 3 19.89 3 18.5v-12C3 5.11 4.11 4 5.5 4H7zm-1.5 2c-.28 0-.5.22-.5.5V9h14V6.5c0-.28-.22-.5-.5-.5h-13zM19 11H5v7.5c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5V11z"/></svg>
+              <span>Joined 1162 (year of the horse)</span>
+            </span>
+          </div>
+
+          <div class="stats-row">
+            <a href="#following" class="stat-link" onclick="return false;"><strong>99</strong> Following</a>
+            <a href="#followers" class="stat-link" onclick="return false;"><strong>1.2M</strong> Followers</a>
+          </div>
+        </div>
+
+        <!-- Profile Tabs -->
+        <div class="tabs-bar">
+          <button class="tab-btn active" onclick="switchTab('Posts')">Posts</button>
+          <button class="tab-btn" onclick="switchTab('Replies')">Replies</button>
+          <button class="tab-btn" onclick="switchTab('Highlights')">Highlights</button>
+          <button class="tab-btn" onclick="switchTab('Articles')">Articles</button>
+          <button class="tab-btn" onclick="switchTab('Media')">Media</button>
+          <button class="tab-btn" onclick="switchTab('Likes')">Likes</button>
+        </div>
+
+        <!-- Clean Composer -->
+        <div class="composer-box">
+          <img class="post-avatar" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan" />
+          <div class="composer-input-wrap">
+            <textarea id="composerTextarea" class="composer-input" rows="2" placeholder="What is happening across the empire?!"></textarea>
+            <div class="composer-footer">
+              <div class="composer-icons">
+                <button class="icon-action-btn" title="Media" onclick="document.getElementById('composerTextarea').focus()">
+                  <svg viewBox="0 0 24 24"><path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM5.5 5c-.276 0-.5.224-.5.5v9.086l3-3 3 3 5-5 3 3V5.5c0-.276-.224-.5-.5-.5h-13zM19 15.414l-3-3-5 5-3-3-3 3V18.5c0 .276.224.5.5.5h13c.276 0 .5-.224.5-.5v-3.086zM9.75 7C8.784 7 8 7.784 8 8.75s.784 1.75 1.75 1.75 1.75-.784 1.75-1.75S10.716 7 9.75 7z"/></svg>
+                </button>
+                <button class="icon-action-btn" title="GIF">
+                  <svg viewBox="0 0 24 24"><path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM8.5 11H11v1H8.5v2H12v1H7.5V9H12v1H8.5v1zm5.5 4h-1V9h1v6zm2-6h4v1h-3v1.5h2.5v1H17V15h-1V9z"/></svg>
+                </button>
+                <button class="icon-action-btn" title="Poll">
+                  <svg viewBox="0 0 24 24"><path d="M6 5c-1.105 0-2 .895-2 2v10c0 1.105.895 2 2 2h12c1.105 0 2-.895 2-2V7c0-1.105-.895-2-2-2H6zm1 3h10v2H7V8zm0 4h7v2H7v-2z"/></svg>
+                </button>
+                <button class="icon-action-btn" title="Emoji">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-3.5-9a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm7 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm-3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                </button>
+                <button class="icon-action-btn" title="Schedule">
+                  <svg viewBox="0 0 24 24"><path d="M7 4V2h2v2h6V2h2v2h1.5C19.89 4 21 5.11 21 6.5v12c0 1.39-1.11 2.5-2.5 2.5h-13C4.11 21 3 19.89 3 18.5v-12C3 5.11 4.11 4 5.5 4H7zM5.5 6c-.28 0-.5.22-.5.5V9h14V6.5c0-.28-.22-.5-.5-.5h-13zM19 11H5v7.5c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5V11z"/></svg>
+                </button>
+              </div>
+              <button class="inline-post-btn" onclick="publishPost()">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Feed -->
+        <div id="timelineFeed"></div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="right-sidebar">
+        <div class="search-sticky">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/></svg>
+            <input id="searchInput" class="search-input" type="text" placeholder="Search" oninput="renderTimeline()" />
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">Subscribe to Premium</div>
+          <div class="sidebar-card-copy">Subscribe to unlock new features and if eligible, receive a share of ads revenue.</div>
+          <button class="subscribe-btn">Subscribe</button>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">You might like</div>
+
+          <div class="follow-row">
+            <div class="follow-left">
+              <div class="follow-avatar-circle">S</div>
+              <div>
+                <div class="mini-name">
+                  <span>Subutai</span>
+                  <svg class="verified-blue" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+                </div>
+                <div class="mini-handle">@SubutaiBaghatur</div>
+              </div>
+            </div>
+            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+          </div>
+
+          <div class="follow-row">
+            <div class="follow-left">
+              <div class="follow-avatar-circle">J</div>
+              <div>
+                <div class="mini-name">
+                  <span>Jebe</span>
+                  <svg class="verified-blue" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+                </div>
+                <div class="mini-handle">@ZurgadaiTheArrow</div>
+              </div>
+            </div>
+            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">What’s happening</div>
+          <div class="trend-row">
+            <div>
+              <div class="trend-meta">Steppe Politics · Trending</div>
+              <div class="trend-topic">#GreatKurultai</div>
+              <div class="trend-meta">412K posts</div>
+            </div>
+            <span style="color:var(--text-secondary);">···</span>
+          </div>
+          <div class="trend-row">
+            <div>
+              <div class="trend-meta">Military · Trending</div>
+              <div class="trend-topic">Yam Relay Network</div>
+              <div class="trend-meta">198K posts</div>
+            </div>
+            <span style="color:var(--text-secondary);">···</span>
+          </div>
+          <div class="trend-row">
+            <div>
+              <div class="trend-meta">World Tour · Trending</div>
+              <div class="trend-topic">Khwarazmian Empire</div>
+              <div class="trend-meta">845K posts</div>
+            </div>
+            <span style="color:var(--text-secondary);">···</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#terms" onclick="return false;">Terms of Service</a>
+          <a href="#privacy" onclick="return false;">Privacy Policy</a>
+          <a href="#cookies" onclick="return false;">Cookie Policy</a>
+          <a href="#accessibility" onclick="return false;">Accessibility</a>
+          <a href="#ads" onclick="return false;">Ads info</a>
+          <a href="#more" onclick="return false;">More ···</a>
+          <span>© 2026 X Corp.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Undo Delete Toast -->
+  <div id="undoToast" class="toast-banner">
+    <span>Post deleted</span>
+    <button class="toast-undo-btn" onclick="undoDeletePost()">Undo</button>
+  </div>
+
+  <!-- Hidden Edit Mode Toggle -->
+  <input id="assetPickerInput" type="file" accept="image/*" multiple style="display:none" onchange="handleAssetFiles(event)" />
+  <button class="studio-launcher" onclick="toggleStudio()" title="Open Studio Controls">⚙ Studio</button>
+
+  <div id="studioDrawer" class="studio-drawer">
+    <div class="studio-title-row">
+      <strong style="font-size:14px;">Profile Builder Studio</strong>
+      <button onclick="toggleStudio()" style="color:#71767b;font-size:16px;">✕</button>
+    </div>
+    <div style="font-size:11px;color:#71767b;margin-bottom:8px;">X DISPLAY THEME</div>
+    <div class="studio-grid-3">
+      <button class="studio-chip active" data-theme-btn="dark" onclick="setTheme('dark')">Dark</button>
+      <button class="studio-chip" data-theme-btn="dim" onclick="setTheme('dim')">Dim</button>
+      <button class="studio-chip" data-theme-btn="light" onclick="setTheme('light')">Light</button>
+    </div>
+    <div style="font-size:11px;color:#71767b;margin-bottom:8px;">VERIFIED CHECKMARK</div>
+    <div class="studio-grid-3">
+      <button class="studio-chip active" data-badge-btn="gold" onclick="setBadge('gold')">Gold</button>
+      <button class="studio-chip" data-badge-btn="blue" onclick="setBadge('blue')">Blue</button>
+      <button class="studio-chip" data-badge-btn="none" onclick="setBadge('none')">None</button>
+    </div>
+    <button class="studio-action-btn" style="background:#1d9bf0;color:#fff;" onclick="document.getElementById('assetPickerInput').click()">
+      Select Image Assets Folder / Files
+    </button>
+  </div>
+
+  <script>
+    const assetOverrides = {};
+    let openMenuPostId = null;
+    let lastDeletedRecord = null;
+    let toastTimer = null;
+
+    const GOLD_BADGE_SVG = `<svg class="verified-gold" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+    const BLUE_BADGE_SVG = `<svg class="verified-blue" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>`;
+    const TRASH_SVG = `<svg viewBox="0 0 24 24"><path d="M16 6V4.5C16 3.12 14.88 2 13.5 2h-3C9.12 2 8 3.12 8 4.5V6H3v2h1.06l.82 12.21C4.96 21.34 5.9 22 7.03 22h9.94c1.13 0 2.07-.66 2.15-1.79L19.94 8H21V6h-5zm-6-1.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5V6h-4V4.5zm7.12 15.57c-.02.24-.22.43-.46.43H7.34c-.24 0-.44-.19-.46-.43L6.07 8h11.86l-.81 12.07z"/></svg>`;
+
+    let currentBadge = "gold";
+    let currentTab = "Posts";
+
+    const postsData = [
+      {
+        id: 1,
+        date: "May 1162",
+        text: "Born clutching a blood clot in my fist. Elders say it's a sign of destiny, right now I'm just trying to survive my own family.",
+        image: "fda1fa75500a91dfb236397882d40249.jpg",
+        imgClass: "",
+        replies: "78.3K",
+        reposts: "118K",
+        likesCount: 640000,
+        likesDisplay: "640K",
+        views: "29.4M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 2,
+        date: "1171",
+        text: "Our own relatives really left a widowed mom and 7 kids to starve on the steppe. Crazy work. Adding every single one to the opp list.",
+        image: null,
+        imgClass: "",
+        replies: "11.8K",
+        reposts: "98K",
+        likesCount: 642000,
+        likesDisplay: "642K",
+        views: "11.5M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 3,
+        date: "Winter 1171",
+        text: "Living off wild onions and crabapples Mother Hö'elün digs from the dirt. Hunger teaches you fast who actually has your back.",
+        image: null,
+        imgClass: "",
+        replies: "9.8K",
+        reposts: "54.4K",
+        likesCount: 479000,
+        likesDisplay: "479K",
+        views: "8.7M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 4,
+        date: "Summer 1177",
+        text: "Tayichi'ud had me locked in a wooden collar so I booked the guard and hid in a river 18 days. 0/10 hospitality, would not recommend.",
+        image: null,
+        imgClass: "",
+        replies: "5.1K",
+        reposts: "44.2K",
+        likesCount: 219000,
+        likesDisplay: "219K",
+        views: "6.7M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 5,
+        date: "1178",
+        text: "Pulled up to To'oril Khan with a black sable coat and unlocked an entire army to rescue my wife Börte. Networking really is everything.",
+        image: "images (5).jpeg",
+        imgClass: "",
+        replies: "8.3K",
+        reposts: "53.5K",
+        likesCount: 288000,
+        likesDisplay: "288K",
+        views: "12.6M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 6,
+        date: "Spring 1181",
+        text: "Börte told me to separate our camp from Jamuqa tonight. Walking away from my own sworn brother hurts, but I can't live in his shadow.",
+        image: "Screenshot 2026-12-14 18.47.38.jpg",
+        imgClass: "contain-img",
+        replies: "11.2K",
+        reposts: "60.5K",
+        likesCount: 376000,
+        likesDisplay: "376K",
+        views: "15.1M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 7,
+        date: "1189",
+        text: "Just got elected Chinggis Khan by the boys. Still basically broke with a tiny camp, but the rebrand goes crazy.",
+        image: "images (6).jpeg",
+        imgClass: "contain-dark",
+        replies: "3.4K",
+        reposts: "22.3K",
+        likesCount: 184000,
+        likesDisplay: "184K",
+        views: "5.3M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 8,
+        date: "1202",
+        text: "Remember when the Tatars poisoned my dad? Yeah me too. On my way to eastern Mongolia to erase their whole faction fr.",
+        image: null,
+        imgClass: "",
+        replies: "6.2K",
+        reposts: "29.1K",
+        likesCount: 237000,
+        likesDisplay: "237K",
+        views: "9.4M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 9,
+        date: "1203",
+        text: "Jamuqa poisoned Ong Khan's mind against me and they ambushed my camp at dawn. Even blood brothers turn traitor when ego rises.",
+        image: null,
+        imgClass: "",
+        replies: "9.2K",
+        reposts: "27.8K",
+        likesCount: 329000,
+        likesDisplay: "329K",
+        views: "10.7M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 10,
+        date: "Autumn 1203",
+        text: "Ong Khan really threw a party thinking I was finished 😂 pulled up at Red-Feast and took his Golden Tent. Stay humble.",
+        image: "images (4).jpeg",
+        imgClass: "",
+        replies: "14.5K",
+        reposts: "92.6K",
+        likesCount: 587000,
+        likesDisplay: "587K",
+        views: "21.1M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 11,
+        date: "1205",
+        text: "Defeated Jamuqa. Half my empire. He said there's only room for one sun in the sky and asked for an honorable death. Goodbye, brother.",
+        image: null,
+        imgClass: "",
+        replies: "8.1K",
+        reposts: "18.3K",
+        likesCount: 221000,
+        likesDisplay: "221K",
+        views: "7.8M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 12,
+        date: "1206",
+        text: "Abolished old noble bloodlines and put everybody into squads of 10, 100, and 1,000. Merit-based promotions only now, cope bro.",
+        image: null,
+        imgClass: "",
+        replies: "6.7K",
+        reposts: "24.8K",
+        likesCount: 259000,
+        likesDisplay: "259K",
+        views: "8.9M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 13,
+        date: "1207",
+        text: "Shaman Teb Tenggeri thought proclaiming my rival his real heir could boot me with my brothers. Quick spine adjustment solved that problem.",
+        image: null,
+        imgClass: "",
+        replies: "12.5K",
+        reposts: "22.9K",
+        likesCount: 341000,
+        likesDisplay: "341K",
+        views: "11.4M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 14,
+        date: "1215 - 1219",
+        text: "Sacked Beijing, now the Khwarazmian Shah killed my envoys? Say less, packing the yurts—going on a world tour to flatten their cities.",
+        image: "images.png",
+        imgClass: "contain-img",
+        replies: "42.3K",
+        reposts: "139K",
+        likesCount: 794000,
+        likesDisplay: "794K",
+        views: "32.1M",
+        liked: false,
+        reposted: false
+      },
+      {
+        id: 15,
+        date: "August 1227",
+        text: "Named Ögedei my heir so my sons don't tear the empire apart. Riding against the Tanguts one last time—the steppe is finally one.",
+        image: "download.webp",
+        imgClass: "contain-img",
+        replies: "31.2K",
+        reposts: "148K",
+        likesCount: 785000,
+        likesDisplay: "785K",
+        views: "38.2M",
+        liked: false,
+        reposted: false
+      }
+    ];
+
+    function updatePostCountLabel() {
+      const count = postsData.length;
+      document.getElementById("postCountLabel").textContent = `${count} ${count === 1 ? "post" : "posts"}`;
+    }
+
+    function resolveAsset(filename) {
+      if (!filename) return "";
+      return assetOverrides[filename] || encodeURI(filename);
+    }
+
+    function getBadgeHTML() {
+      if (currentBadge === "gold") return GOLD_BADGE_SVG;
+      if (currentBadge === "blue") return BLUE_BADGE_SVG;
+      return "";
+    }
+
+    function syncStaticImagesAndBadges() {
+      document.querySelectorAll("[data-asset]").forEach((img) => {
+        const key = img.getAttribute("data-asset");
+        img.src = resolveAsset(key);
+      });
+      document.querySelectorAll(".sync-badge").forEach((el) => {
+        el.innerHTML = getBadgeHTML();
+      });
+    }
+
+    function handleAssetFiles(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach((file) => {
+        assetOverrides[file.name] = URL.createObjectURL(file);
+      });
+      syncStaticImagesAndBadges();
+      renderTimeline();
+    }
+
+    function toggleStudio() {
+      document.getElementById("studioDrawer").classList.toggle("open");
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === theme);
+      });
+    }
+
+    function setBadge(badge) {
+      currentBadge = badge;
+      document.querySelectorAll("[data-badge-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-badge-btn") === badge);
+      });
+      syncStaticImagesAndBadges();
+      renderTimeline();
+    }
+
+    function formatCompact(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (num >= 1000) return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(num);
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      openMenuPostId = null;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.textContent.trim() === tabName);
+      });
+      renderTimeline();
+    }
+
+    function toggleHeaderFollow() {
+      const btn = document.getElementById("headerFollowBtn");
+      const isFollowing = btn.textContent.trim() === "Following";
+      btn.textContent = isFollowing ? "Follow" : "Following";
+    }
+
+    function togglePostMenu(event, postId) {
+      event.stopPropagation();
+      openMenuPostId = openMenuPostId === postId ? null : postId;
+      renderTimeline();
+    }
+
+    function deletePost(event, postId) {
+      event.stopPropagation();
+      const idx = postsData.findIndex((p) => p.id === postId);
+      if (idx === -1) return;
+      const [removed] = postsData.splice(idx, 1);
+      lastDeletedRecord = { post: removed, index: idx };
+      openMenuPostId = null;
+      updatePostCountLabel();
+      renderTimeline();
+      showUndoToast();
+    }
+
+    function showUndoToast() {
+      const toast = document.getElementById("undoToast");
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+        lastDeletedRecord = null;
+      }, 5000);
+    }
+
+    function undoDeletePost() {
+      if (!lastDeletedRecord) return;
+      const { post, index } = lastDeletedRecord;
+      postsData.splice(Math.min(index, postsData.length), 0, post);
+      lastDeletedRecord = null;
+      clearTimeout(toastTimer);
+      document.getElementById("undoToast").classList.remove("show");
+      updatePostCountLabel();
+      renderTimeline();
+    }
+
+    function toggleLike(postId) {
+      const post = postsData.find((p) => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likesCount += post.liked ? 1 : -1;
+      post.likesDisplay = formatCompact(post.likesCount);
+      renderTimeline();
+    }
+
+    function toggleRepost(postId) {
+      const post = postsData.find((p) => p.id === postId);
+      if (!post) return;
+      post.reposted = !post.reposted;
+      renderTimeline();
+    }
+
+    function toggleFollow(btn) {
+      const isFollowing = btn.classList.toggle("following");
+      btn.textContent = isFollowing ? "Following" : "Follow";
+    }
+
+    function publishPost() {
+      const textarea = document.getElementById("composerTextarea");
+      const text = textarea.value.trim();
+      if (!text) return;
+      postsData.unshift({
+        id: Date.now(),
+        date: "Just now",
+        text,
+        image: null,
+        imgClass: "",
+        replies: "0",
+        reposts: "0",
+        likesCount: 1,
+        likesDisplay: "1",
+        views: "14",
+        liked: false,
+        reposted: false
+      });
+      textarea.value = "";
+      updatePostCountLabel();
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const feed = document.getElementById("timelineFeed");
+      const avatarSrc = resolveAsset("images (3).jpeg");
+      const badgeHTML = getBadgeHTML();
+
+      const filtered = postsData.filter((post) => {
+        if (currentTab === "Media" && !post.image) return false;
+        if (currentTab === "Likes" && !post.liked) return false;
+        if (query && !post.text.toLowerCase().includes(query) && !post.date.toLowerCase().includes(query)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        feed.innerHTML = `<div style="padding:36px 16px;text-align:center;color:var(--text-secondary);">No posts found in this tab.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered
+        .map(
+          (post) => `
+          <article class="post-card">
+            <img class="post-avatar" src="${avatarSrc}" alt="Genghis Khan" />
+            <div class="post-body">
+              <div class="post-header">
+                <div class="post-author-meta">
+                  <span class="post-author-name">Genghis Khan</span>
+                  ${badgeHTML}
+                  <span class="post-handle">@TemujinKhan</span>
+                  <span class="post-time">· ${post.date}</span>
+                </div>
+                <button class="more-btn" title="More" onclick="togglePostMenu(event, ${post.id})">···</button>
+                <div class="post-dropdown ${openMenuPostId === post.id ? "open" : ""}" onclick="event.stopPropagation()">
+                  <button class="delete-option-btn" onclick="deletePost(event, ${post.id})">
+                    ${TRASH_SVG}
+                    <span>Delete post</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="post-text">${post.text}</div>
+
+              ${
+                post.image
+                  ? `<div class="post-media-box">
+                       <img class="post-media-img ${post.imgClass}" src="${resolveAsset(post.image)}" alt="Post attachment" />
+                     </div>`
+                  : ""
+              }
+
+              <div class="post-metrics">
+                <button class="metric-btn reply" title="Reply">
+                  <svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.96-1.607 5.67-4.196 7.13l-3.854 2.183c-.668.378-1.506.152-1.884-.516-.12-.213-.183-.45-.183-.692V18H9.756c-4.421 0-8.005-3.58-8.005-8zm8.005-6c-3.317 0-6.005 2.69-6.005 6 0 3.31 2.688 6 6.005 6h3.972c.552 0 1 .448 1 1v1.454l2.39-1.353C19.44 15.86 20.25 14.08 20.25 12.13c0-3.387-2.743-6.13-6.129-6.13H9.756z"/></svg>
+                  <span>${post.replies}</span>
+                </button>
+
+                <button class="metric-btn repost ${post.reposted ? "reposted" : ""}" onclick="toggleRepost(${post.id})" title="Repost">
+                  <svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg>
+                  <span>${post.reposts}</span>
+                </button>
+
+                <button class="metric-btn like ${post.liked ? "liked" : ""}" onclick="toggleLike(${post.id})" title="Like">
+                  <svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/></svg>
+                  <span>${post.likesDisplay}</span>
+                </button>
+
+                <button class="metric-btn views" title="Views">
+                  <svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/></svg>
+                  <span>${post.views}</span>
+                </button>
+
+                <div class="metric-right-icons">
+                  <button class="metric-btn" title="Bookmark">
+                    <svg viewBox="0 0 24 24"><path d="M4 4.5C4 3.119 5.119 2 6.5 2h11C18.881 2 20 3.119 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.224-.5.5v14.56l6-4.28 6 4.28V4.5c0-.276-.224-.5-.5-.5h-11z"/></svg>
+                  </button>
+                  <button class="metric-btn" title="Share">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.addEventListener("click", () => {
+      if (openMenuPostId !== null) {
+        openMenuPostId = null;
+        renderTimeline();
+      }
+    });
+
+    updatePostCountLabel();
+    syncStaticImagesAndBadges();
+    renderTimeline();
+  </script>
+</body>
+</html>
+
+```
