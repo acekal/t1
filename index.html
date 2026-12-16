@@ -204,6 +204,8 @@
       height: 40px;
       border-radius: 9999px;
       object-fit: cover;
+      object-position: center bottom;
+      background-color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -277,26 +279,31 @@
       background-color: #1e2229;
       overflow: hidden;
       position: relative;
+      z-index: 1;
     }
 
     .banner-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center;
       display: block;
     }
 
     .profile-info-section {
-      padding: 12px 16px 0;
+      padding: 0 16px 0;
+      position: relative;
+      z-index: 2;
     }
 
     .avatar-action-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: -82px;
+      margin-top: -70px;
       margin-bottom: 12px;
+      position: relative;
+      z-index: 3;
     }
 
     .main-avatar-wrap {
@@ -304,15 +311,18 @@
       height: 141px;
       border-radius: 9999px;
       border: 4px solid var(--bg-primary);
-      background-color: var(--bg-primary);
+      background-color: #ffffff;
       overflow: hidden;
       flex-shrink: 0;
+      position: relative;
+      z-index: 4;
     }
 
     .main-avatar-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 75%;
       display: block;
     }
 
@@ -320,7 +330,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-top: 84px;
+      padding-top: 82px;
     }
 
     .outline-pill-btn {
@@ -549,6 +559,8 @@
       height: 40px;
       border-radius: 9999px;
       object-fit: cover;
+      object-position: center bottom;
+      background-color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -929,7 +941,7 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Hidden Builder Studio Drawer */
+    /* Hidden Edit Mode Toggle */
     .studio-launcher {
       position: fixed;
       bottom: 16px;
@@ -1079,7 +1091,7 @@
 
         <div class="mini-profile">
           <div class="mini-profile-left">
-            <img class="mini-avatar" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan" />
+            <img class="mini-avatar" data-asset="images (2).jpeg" src="images (2).jpeg" alt="Genghis Khan" />
             <div>
               <div class="mini-name">
                 <span class="sync-name">Genghis Khan</span>
@@ -1109,14 +1121,14 @@
 
         <!-- Banner -->
         <div class="banner-wrap">
-          <img class="banner-img" data-asset="images (2).jpeg" src="images (2).jpeg" alt="Genghis Khan banner" />
+          <img class="banner-img" data-asset="fda1fa75500a91dfb236397882d40249.jpg" src="fda1fa75500a91dfb236397882d40249.jpg" alt="Genghis Khan banner" />
         </div>
 
         <!-- Profile Header -->
         <div class="profile-info-section">
           <div class="avatar-action-row">
             <div class="main-avatar-wrap">
-              <img class="main-avatar-img" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan avatar" />
+              <img class="main-avatar-img" data-asset="images (2).jpeg" src="images (2).jpeg" alt="Genghis Khan avatar" />
             </div>
             <div class="profile-action-btns">
               <button class="outline-pill-btn" onclick="toggleStudio()">Edit profile</button>
@@ -1165,7 +1177,7 @@
 
         <!-- Clean Composer -->
         <div class="composer-box">
-          <img class="post-avatar" data-asset="images (3).jpeg" src="images (3).jpeg" alt="Genghis Khan" />
+          <img class="post-avatar" data-asset="images (2).jpeg" src="images (2).jpeg" alt="Genghis Khan" />
           <div class="composer-input-wrap">
             <textarea id="composerTextarea" class="composer-input" rows="2" placeholder="What is happening across the empire?!"></textarea>
             <div class="composer-footer">
@@ -1333,7 +1345,7 @@
         id: 1,
         date: "May 1162",
         text: "Born clutching a blood clot in my fist. Elders say it's a sign of destiny, right now I'm just trying to survive my own family.",
-        image: "fda1fa75500a91dfb236397882d40249.jpg",
+        image: "images (3).jpeg",
         imgClass: "",
         replies: "78.3K",
         reposts: "118K",
@@ -1703,7 +1715,7 @@
     function renderTimeline() {
       const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const feed = document.getElementById("timelineFeed");
-      const avatarSrc = resolveAsset("images (3).jpeg");
+      const avatarSrc = resolveAsset("images (2).jpeg");
       const badgeHTML = getBadgeHTML();
 
       const filtered = postsData.filter((post) => {
@@ -1802,5 +1814,3 @@
   </script>
 </body>
 </html>
-
-```
